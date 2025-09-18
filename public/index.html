@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zef makes Gif</title>
+    <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.10.0/dist/ffmpeg.min.js"></script>
+    <script type="module" src="index.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Zef makes Gif 🐒</h1>
+        
+        <div id="drop-area" class="drop-area">
+            <div class="icon">📁</div>
+            <p>Drag & drop your video file here</p>
+            <p>or</p>
+            <p>Click to select a video</p>
+            <input type="file" id="file-input" accept="video/*" style="display: none;">
+        </div>
+        
+        <div id="video-preview" class="video-preview">
+            <video id="video-player" controls></video>
+        </div>
+        
+        <div id="error-message" class="error"></div>
+        
+        <div id="controls" class="controls">
+            <div class="control-panel">
+                <div class="control-group">
+                    <h3>Conversion Settings</h3>
+                    <div class="control-row">
+                        <div class="control-item">
+                            <label for="fps">Frames Per Second (FPS):</label>
+                            <input type="number" id="fps" value="10" min="1" max="30">
+                        </div>
+                        <div class="control-item">
+                            <label for="scale">Scale (Width):</label>
+                            <input type="number" id="scale" value="720" min="100" max="1080">
+                        </div>
+                        <div class="control-item">
+                            <label for="quality">Quality:</label>
+                            <select id="quality">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="time-controls">
+                <div class="time-input">
+                    <label for="start-time">Start Time (seconds):</label>
+                    <input type="number" id="start-time" value="0" min="0" step="0.1">
+                </div>
+                <div class="time-input">
+                    <label for="end-time">End Time (seconds):</label>
+                    <input type="number" id="end-time" value="5" min="0" step="0.1">
+                </div>
+                <div class="time-input">
+                    <label style="opacity: 0;">Add Scene</label>
+                    <button id="add-scene-btn" class="btn-primary">Add Scene</button>
+                </div>
+            </div>
+            
+            <div id="scene-list" class="scene-list">
+                <h3>Selected Scenes</h3>
+                <div id="scenes-container"></div>
+            </div>
+            
+            <button id="convert-btn" class="btn-success">Convert to GIF</button>
+        </div>
+        
+        <div id="progress-container" class="progress-container">
+            <div class="progress-bar">
+                <div id="progress" class="progress"></div>
+            </div>
+            <div id="status" class="status">Initializing...</div>
+        </div>
+        
+        <div id="gallery" class="gallery"></div>
+    </div>
+
+</body>
+</html>
